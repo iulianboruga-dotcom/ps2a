@@ -3,7 +3,7 @@
 **Proiect Sincretic 2A – Tema 7**
 Universitatea Politehnica Timișoara · Automatică și Calculatoare, învățământ la distanță · anul 3
 
-Echipa: _______________________ · _______________________ · _______________________
+Echipa: Iulian-Constantin Borugă · Paul Pteancu Vasile · Paula Florina Ciurcea Lupinca
 
 ---
 
@@ -715,7 +715,7 @@ React (browser)  ──HTTP/JSON──▶  Express (Node.js)  ──SQL──▶
 | | `api.js` | trimite cererile la server cu tokenul; formatează datele și sumele |
 | | `pagini/*.jsx` | Login, Camere, DetaliiCamera, Clienti, RezervareNoua, Rezervari, Chitante, Chitanta, Aprovizionari, Rapoarte |
 
-Biblioteci folosite: `express`, `mssql`, `bcryptjs`, `jsonwebtoken`, `dotenv` pe server; `react`, `react-dom`, `react-router-dom` în interfață.
+Biblioteci folosite: `express`, `mssql`, `bcryptjs`, `jsonwebtoken`, `dotenv`, `cors` pe server; `react`, `react-dom`, `react-router-dom` în interfață.
 
 ### 7.2 Operațiile serverului
 
@@ -767,7 +767,19 @@ Toate interogările folosesc parametri (`@nume`), niciodată valori lipite în t
 
 ![Aprovizionări](capturi/16_aprovizionari.png)
 
-### 7.5 Tipărirea
+### 7.5 Publicarea
+
+Aplicația rulează în cloud, fără costuri:
+
+| Parte | Serviciu | Detalii |
+|---|---|---|
+| Interfața | **Vercel** | https://client-phi-ten-97.vercel.app; se republică automat la fiecare `git push` |
+| API-ul | **Azure App Service**, plan gratuit F1, Linux, Node 22 | regiunea Spain Central; publicat din VS Code |
+| Baza de date | **Azure SQL Database**, oferta gratuită (serverless) | serverul `hotel-ps2a-sql`, regiunea Germany West Central; se oprește singură la atingerea limitei gratuite lunare |
+
+Interfața și API-ul sunt pe adrese diferite, așa că API-ul permite explicit adresa interfeței (CORS, variabila `CLIENT_URL`). Interfața află adresa API-ului din variabila `VITE_API_URL`. Datele de conectare la baza de date stau doar în variabilele de mediu ale App Service-ului, nu în cod. Baza serverless „adoarme” când nu e folosită, de aceea serverul așteaptă până la 60 de secunde la conectare.
+
+### 7.6 Tipărirea
 
 Fiecare raport are un buton „Tipărește”, care deschide fereastra de tipărire a browserului. O regulă CSS (`@media print`) ascunde la tipărire meniul și butoanele, așa că pe hârtie apare doar raportul.
 
@@ -889,8 +901,8 @@ Baza de date acoperă toate cerințele enunțului cu 15 tabele în forma normal�
 
 ### 11.2 Contribuția membrilor echipei
 
-| Membru | Contribuție |
+| Membru | Responsabilități |
 |---|---|
-| | |
-| | |
-| | |
+| Iulian-Constantin Borugă (coordonator) | analiza cerințelor și arhitectura aplicației; serverul API (autentificare, reguli de calcul, tranzacții, rute); infrastructura Azure (server SQL, App Service) și publicarea; integrarea componentelor; documentația |
+| Paul Pteancu Vasile | baza de date: modelul E-R, normalizarea, proiectarea fizică, scripturile SQL (tabele, constrângeri, date de test, vederea, interogările de raport), rularea și verificarea lor pe Azure SQL, testele pe baza de date |
+| Paula Florina Ciurcea Lupinca | interfața React (paginile, formularele, rapoartele, tipărirea, stilul), publicarea pe Vercel, testarea manuală a aplicației, capturile de ecran |
