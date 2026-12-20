@@ -1,0 +1,149 @@
+/* Stilul aplicației. Un singur fișier, fără biblioteci. */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  color: #1f2933;
+  background: #f5f6f8;
+}
+
+main {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 20px 24px 60px;
+}
+
+h1 { font-size: 24px; margin: 8px 0 16px; }
+h2 { font-size: 18px; margin: 28px 0 10px; }
+
+a { color: #1d5fa8; }
+
+/* ---------- antetul cu meniul ---------- */
+.antet {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: #1f3b57;
+  color: white;
+}
+.antet nav { display: flex; gap: 4px; flex: 1; }
+.antet nav a {
+  color: #d6e2ee;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.antet nav a.active { background: #2f5d8a; color: white; }   /* pagina curentă */
+.antet .utilizator { font-size: 14px; }
+
+/* ---------- tabele ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid #d9dee5;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid #e6e9ee;
+  vertical-align: top;
+}
+th { background: #eef1f5; font-weight: 600; font-size: 14px; }
+td.numeric, th.numeric { text-align: right; }
+tr.selectat td { background: #e8f1fb; }
+
+.ocupata { color: #b42318; font-weight: 600; }
+.libera { color: #157f3b; }
+
+/* ---------- formulare și butoane ---------- */
+button {
+  font: inherit;
+  padding: 7px 14px;
+  border: 1px solid #2f5d8a;
+  border-radius: 6px;
+  background: #2f5d8a;
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #24496d; }
+button.secundar { background: white; color: #2f5d8a; }
+button.pericol { background: white; color: #b42318; border-color: #b42318; }
+button:disabled { opacity: 0.5; cursor: default; }
+
+input, select {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid #b8c0cc;
+  border-radius: 6px;
+  background: white;
+}
+
+.bara {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.bara label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.bara label:has(input[type="checkbox"]) { flex-direction: row; align-items: center; }
+
+.cautare { width: 320px; margin-bottom: 12px; }
+
+.formular {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+  background: white;
+  border: 1px solid #d9dee5;
+}
+.formular label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.formular .lat { grid-column: span 2; }
+
+.caseta {
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: white;
+  border: 1px solid #d9dee5;
+  border-left: 4px solid #2f5d8a;
+}
+
+.eroare { color: #b42318; font-weight: 600; }
+.succes { color: #157f3b; font-weight: 600; }
+
+/* ---------- login ---------- */
+.login {
+  width: 300px;
+  margin: 120px auto;
+  padding: 28px;
+  background: white;
+  border: 1px solid #d9dee5;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.login label { display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- chitanța de tipărit ---------- */
+.chitanta {
+  max-width: 560px;
+  padding: 24px 28px;
+  background: white;
+  border: 1px solid #1f2933;
+}
+.chitanta h1 { text-align: center; }
+
+/* ---------- tipărire: se ascund meniul și butoanele ---------- */
+@media print {
+  .nu-tipari, button { display: none !important; }
+  body { background: white; }
+  main { max-width: none; padding: 0; }
+  table { border-color: #999; }
+  th, td { border-color: #999; }
+}

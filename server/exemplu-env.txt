@@ -1,0 +1,14 @@
+# Copiați acest fișier în același folder cu numele .env și completați valorile.
+# .env NU se urcă pe GitHub (este în .gitignore), pentru că are parola bazei de date.
+
+# Datele serverului Azure SQL (din portalul Azure, pagina bazei de date → Connection strings)
+DB_SERVER=numele-serverului.database.windows.net
+DB_NAME=hotel
+DB_USER=utilizator_azure
+DB_PASSWORD=parola_azure
+
+# Cheia cu care se semnează tokenurile de login. Orice text lung și greu de ghicit.
+JWT_SECRET=schimbati-acest-text-cu-unul-lung-si-aleator
+
+# Portul serverului (interfața React trimite cererile /api aici)
+PORT=3001
