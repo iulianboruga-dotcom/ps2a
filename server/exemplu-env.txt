@@ -10,5 +10,9 @@ DB_PASSWORD=parola_azure
 # Cheia cu care se semnează tokenurile de login. Orice text lung și greu de ghicit.
 JWT_SECRET=schimbati-acest-text-cu-unul-lung-si-aleator
 
+# Adresa interfeței React. Local: http://localhost:5173
+# După publicare: adresa de pe Vercel, ex. https://hotel-ps2a.vercel.app (fără / la final)
+CLIENT_URL=http://localhost:5173
+
 # Portul serverului (interfața React trimite cererile /api aici)
 PORT=3001

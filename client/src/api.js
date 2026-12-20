@@ -1,9 +1,13 @@
 // Funcții folosite de toate paginile.
 
+// Adresa serverului. Local rămâne goală: Vite trimite /api la localhost:3001 (vezi vite.config.js).
+// Pe Vercel se setează VITE_API_URL = adresa API-ului de pe Azure.
+const SERVER = import.meta.env.VITE_API_URL || '';
+
 // Trimite o cerere la server și întoarce răspunsul (JSON). Adaugă automat tokenul de login.
 // Dacă serverul răspunde cu o eroare, aruncă o excepție cu mesajul primit.
 export async function api(cale, metoda = 'GET', date) {
-  const raspuns = await fetch('/api' + cale, {
+  const raspuns = await fetch(SERVER + '/api' + cale, {
     method: metoda,
     headers: {
       'Content-Type': 'application/json',

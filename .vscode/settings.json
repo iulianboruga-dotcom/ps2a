@@ -1,0 +1,4 @@
+{
+  "appService.defaultWebAppToDeploy": "/subscriptions/3f408093-dc67-4fec-a189-04145186bb5c/resourceGroups/rg-ps2a/providers/Microsoft.Web/sites/hotel-ps2a-api",
+  "appService.deploySubpath": "server"
+}

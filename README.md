@@ -94,6 +94,19 @@ Deschideți **http://localhost:5173**.
 | mihai | parola123 | Mihai Vlad |
 | ioana | parola123 | Ioana Tănase |
 
+## Publicarea (opțional)
+
+La fel ca la SmartLink, cele două părți se publică separat:
+
+| Parte | Unde | Setări |
+|---|---|---|
+| API-ul (`server/`) | **Azure App Service**, Node 20, Linux, plan Free F1 | variabilele din `.env` (`DB_SERVER`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`) plus `CLIENT_URL` = adresa de pe Vercel |
+| Interfața (`client/`) | **Vercel**, cu Root Directory `client` | `VITE_API_URL` = adresa API-ului, ex. `https://hotel-ps2a-api.azurewebsites.net` |
+
+Pentru că API-ul rulează în Azure, bifa „Allow Azure services and resources to access this server” de pe serverul SQL îi permite accesul. Nu este nevoie de o regulă de firewall deschisă pentru tot internetul.
+
+`client/vercel.json` trimite orice adresă (ex. `/camere`) către `index.html`, ca reîncărcarea unei pagini să nu dea eroarea 404.
+
 ## Un scenariu pentru demo
 
 1. **Camere:** se văd camerele ocupate azi și următoarea rezervare a fiecărei camere. Bifați „Doar camerele ocupate”, apoi „Tipărește”.

@@ -13,6 +13,9 @@ const config = {
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   options: { encrypt: true },         // Azure acceptă doar conexiuni criptate
+  // Baza serverless gratuită „adoarme” când nu e folosită și pornește în până la un minut.
+  // Așteptăm 60 de secunde la conectare (implicit ar fi doar 15).
+  connectionTimeout: 60000,
 };
 
 // Conexiunea se deschide o singură dată, la pornirea serverului.

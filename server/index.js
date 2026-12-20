@@ -1,10 +1,15 @@
 // Punctul de pornire al serverului: `npm start` în folderul server.
 require('dotenv').config();
 const express = require('express');
+const cors = require('cors');
 const { router: autentificare, verificaToken } = require('./auth');
 
 const app = express();
 app.use(express.json());   // corpul cererilor vine ca JSON
+
+// Interfața publicată pe Vercel are altă adresă decât serverul de pe Azure.
+// Browserul acceptă răspunsurile doar dacă serverul permite explicit acea adresă (CORS).
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 
 // Login-ul este singura rută care nu cere token.
 app.use('/api', autentificare);
